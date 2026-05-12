@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Learning App - Base</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #f0f2f5; }
+        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; width: 300px; }
+        select { width: 100%; padding: 10px; margin: 15px 0; border-radius: 5px; border: 1px solid #ccc; }
+        button { background-color: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%; }
+        button:hover { background-color: #0056b3; }
+        #app-content { display: none; } /* 最初は隠しておく */
+    </style>
+</head>
+<body>
+
+    <div class="card" id="language-selector">
+        <h2>Select Your Language</h2>
+        <p>母国語を選んでください</p>
+        <select id="lang-choice">
+            <option value="en">English (英語)</option>
+            <option value="zh">繁體中文 (中国語)</option>
+            <option value="id">Indonesian (インドネシア語)</option>
+        </select>
+        <button onclick="startApp()">Start Learning</button>
+    </div>
+
+    <div class="card" id="app-content">
+        <h2 id="greeting"></h2>
+        <p id="lesson">Let's learn Japanese!</p>
+        <button onclick="resetApp()">Change Language</button>
+    </div>
+
+    <script>
+        const translations = {
+            'en': { greeting: 'Welcome!', lesson: 'Today\'s Japanese: "Konnichiwa"' },
+            'zh': { greeting: '歡迎！', lesson: '今日日語：「こんにちは」' },
+            'id': { greeting: 'Selamat Datang!', lesson: 'Bahasa Jepang hari ini: "Konnichiwa"' }
+        };
+
+        function startApp() {
+            const lang = document.getElementById('lang-choice').value;
+            const data = translations[lang];
+
+            // 画面の切り替え
+            document.getElementById('language-selector').style.display = 'none';
+            document.getElementById('app-content').style.display = 'block';
+
+            // 言語に合わせた表示
+            document.getElementById('greeting').innerText = data.greeting;
+            document.getElementById('lesson').innerText = data.lesson;
+        }
+
+        function resetApp() {
+            document.getElementById('language-selector').style.display = 'block';
+            document.getElementById('app-content').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
