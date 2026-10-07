@@ -3,59 +3,227 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Language Learning App - Base</title>
+    <title>第1課 単純には割り切れない、「正しい日本語」と「間違った日本語」</title>
     <style>
-        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #f0f2f5; }
-        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; width: 300px; }
-        select { width: 100%; padding: 10px; margin: 15px 0; border-radius: 5px; border: 1px solid #ccc; }
-        button { background-color: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%; }
-        button:hover { background-color: #0056b3; }
-        #app-content { display: none; } /* 最初は隠しておく */
+        :root {
+            --font-size-base: 16px;
+        }
+
+        body {
+            font-family: "游明朝", YuMincho, "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", "HG明朝E", "ＭＳ Ｐ明朝", "MS PMincho", serif;
+            background-color: #f7f7f7;
+            color: #111;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+            font-size: var(--font-size-base);
+        }
+
+        /* 画面右上のフォントサイズ調整用コントロールバー */
+        .font-controller {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #ccc;
+            padding: 8px 14px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            font-family: sans-serif;
+            font-size: 14px;
+        }
+
+        .font-controller button {
+            background-color: #fff;
+            border: 1px solid #888;
+            border-radius: 4px;
+            width: 32px;
+            height: 32px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .font-controller button:hover {
+            background-color: #e6f2ff;
+            border-color: #0066cc;
+            color: #0066cc;
+        }
+
+        .font-controller button:active {
+            background-color: #cce0ff;
+        }
+
+        #font-size-display {
+            min-width: 45px;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* 教科書風のコンテナ */
+        .textbook-container {
+            max-width: 800px;
+            margin: 60px auto 40px auto;
+            background: #fff;
+            padding: 50px 60px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-radius: 4px;
+        }
+
+        /* 各種要素のデザイン */
+        .chapter-header {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #e91e63, #c2185b);
+            color: #fff;
+            padding: 12px 20px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(233, 30, 99, 0.3);
+        }
+
+        .chapter-number {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 3px;
+        }
+
+        .chapter-title {
+            font-size: 1.25em;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+        }
+
+        .review-book {
+            color: #d81b60;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 0.95em;
+        }
+
+        .book-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        /* 思考のストレッチボックス */
+        .stretch-box {
+            background-color: #fce4ec;
+            border: 1px solid #f8bbd0;
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .stretch-badge {
+            display: inline-block;
+            background-color: #e91e63;
+            color: white;
+            font-size: 0.8em;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            font-weight: bold;
+            font-family: sans-serif;
+        }
+
+        .stretch-list {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .stretch-list li {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .stretch-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.15em;
+            border-bottom: 1px solid #333;
+            padding-bottom: 4px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            text-indent: 1em;
+            margin-top: 0;
+            margin-bottom: 1.2em;
+            text-align: justify;
+        }
+
+        p.no-indent {
+            text-indent: 0;
+        }
+
+        .note-list {
+            margin-top: 30px;
+            border-top: 1px dashed #ccc;
+            padding-top: 15px;
+            font-size: 0.88em;
+        }
+
+        .note-item {
+            margin-bottom: 8px;
+            line-height: 1.5;
+            text-indent: 0;
+        }
+
+        .page-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #666;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
     </style>
 </head>
 <body>
 
-    <div class="card" id="language-selector">
-        <h2>Select Your Language</h2>
-        <p>母国語を選んでください</p>
-        <select id="lang-choice">
-            <option value="en">English (英語)</option>
-            <option value="zh">繁體中文 (中国語)</option>
-            <option value="id">Indonesian (インドネシア語)</option>
-        </select>
-        <button onclick="startApp()">Start Learning</button>
+    <!-- フォントサイズ調整コントロール -->
+    <div class="font-controller">
+        <span>文字サイズ:</span>
+        <button onclick="changeFontSize(-2)" title="小さく">－</button>
+        <span id="font-size-display">100%</span>
+        <button onclick="changeFontSize(2)" title="大きく">＋</button>
+        <button onclick="resetFontSize()" title="リセット" style="font-size: 12px; width: auto; padding: 0 8px;">標準</button>
     </div>
 
-    <div class="card" id="app-content">
-        <h2 id="greeting"></h2>
-        <p id="lesson">Let's learn Japanese!</p>
-        <button onclick="resetApp()">Change Language</button>
-    </div>
+    <div class="textbook-container">
+        <!-- 第1課 ヘッダー -->
+        <div class="chapter-header">
+            <span class="chapter-number">第1課</span>
+            <span class="chapter-title">単純には割り切れない、「正しい日本語」と「間違った日本語」</span>
+        </div>
 
-    <script>
-        const translations = {
-            'en': { greeting: 'Welcome!', lesson: 'Today\'s Japanese: "Konnichiwa"' },
-            'zh': { greeting: '歡迎！', lesson: '今日日語：「こんにちは」' },
-            'id': { greeting: 'Selamat Datang!', lesson: 'Bahasa Jepang hari ini: "Konnichiwa"' }
-        };
+        <div class="review-book">レビュー書籍 ▶▶▶ 北原保雄（編著）</div>
+        <div class="book-title">『問題な日本語』〈シリーズ〉<span style="font-size: 0.8em; font-weight: normal; margin-left: 10px;">（2004-2011年、大修館書店）</span></div>
 
-        function startApp() {
-            const lang = document.getElementById('lang-choice').value;
-            const data = translations[lang];
-
-            // 画面の切り替え
-            document.getElementById('language-selector').style.display = 'none';
-            document.getElementById('app-content').style.display = 'block';
-
-            // 言語に合わせた表示
-            document.getElementById('greeting').innerText = data.greeting;
-            document.getElementById('lesson').innerText = data.lesson;
-        }
-
-        function resetApp() {
-            document.getElementById('language-selector').style.display = 'block';
-            document.getElementById('app-content').style.display = 'none';
-        }
-    </script>
-</body>
-</html>
+        <!-- 思考のストレッチ -->
+        <div class="stretch-box">
+            <div class="stretch-badge">思考のストレッチ</div>
+            <ol class="stretch-list">
+                <li>普段、「問題な言葉」「間違った言葉」が話題になったり、使ったりすることはあるか。それはどんな場面か。自分の母の場合でも日本語の場合でもよいので、例を挙げて考えてみよう。</li>
+                <li>「正しい言葉」を使うことが求められる場面はあるか。自分の母の場合
